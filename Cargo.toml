@@ -1,0 +1,4 @@
+[workspace]
+resolver = "2"
+members = ["crates/ecf-core", "src-tauri"]
+default-members = ["crates/ecf-core"]

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>DoctoresRD · Facturación</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="gate">
+  <div class="wrap gate-wrap">
+    <article class="login-card">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <p class="eyebrow">DoctoresRD</p>
+        <h1>Facturación</h1>
+      </div>
+      <p class="lede">Entre con su cuenta de DoctoresRD. Tiene que estar al día con el pago para usar el programa.</p>
+      <p id="gate-msg" class="warn"></p>
+      <label for="email">Correo</label>
+      <input id="email" type="email" autocomplete="username" spellcheck="false">
+      <label for="pw">Contraseña</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <button type="button" id="btn-login">Entrar</button>
+      <div class="login-foot">
+        <p class="small">Si ya no está suscrito, aún puede sacar las facturas guardadas en este computador.</p>
+        <button type="button" id="btn-export-gate" class="sec">Sacar facturas guardadas</button>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="app" hidden>
+  <div class="wrap workspace">
+    <header class="app-bar">
+      <div class="brand-mini">
+        <div class="mark sm" aria-hidden="true"></div>
+        <strong>Facturación</strong>
+      </div>
+      <span class="footer-grow"></span>
+      <button type="button" id="nav-pos" class="nav on">Cobrar</button>
+      <button type="button" id="nav-invoices" class="nav">Facturas</button>
+      <button type="button" id="nav-setup" class="nav">Ajustes</button>
+      <button type="button" id="btn-logout" class="sec">Salir</button>
+    </header>
+
+    <section id="view-pos">
+      <article class="card pos-card">
+        <h2>Nueva factura</h2>
+
+        <label for="pos-tipo">¿Para quién es?</label>
+        <select id="pos-tipo">
+          <option value="E32">Un paciente</option>
+          <option value="E31">Una empresa o un seguro</option>
+        </select>
+
+        <label for="pos-cliente">Nombre</label>
+        <input id="pos-cliente" placeholder="Ej. María Pérez">
+
+        <div id="pos-rnc-wrap" hidden>
+          <label for="pos-rnc">RNC de la empresa o el seguro</label>
+          <input id="pos-rnc" placeholder="Solo números" inputmode="numeric">
+        </div>
+
+        <label for="pos-desc">¿Qué se cobra?</label>
+        <div class="pos-add">
+          <input id="pos-desc" placeholder="Ej. Consulta">
+          <input id="pos-precio" placeholder="RD$" inputmode="decimal">
+          <button type="button" id="pos-add">Sumar</button>
+        </div>
+
+        <div id="pos-items" class="ticket-list"></div>
+
+        <div class="totals">
+          <div class="grand"><dt>Total</dt><dd id="pos-total">RD$ 0.00</dd></div>
+        </div>
+        <button type="button" id="pos-cobrar">Cobrar</button>
+        <p id="pos-msg" class="warn"></p>
+      </article>
+    </section>
+
+    <section id="view-invoices" hidden>
+      <article class="card">
+        <h2>Facturas creadas</h2>
+        <p id="inv-today" class="lede"></p>
+        <input id="inv-q" placeholder="Buscar por nombre" type="search">
+        <div id="inv-list"></div>
+      </article>
+    </section>
+
+    <section id="view-setup" hidden>
+      <article class="card" id="upd-card">
+        <h2>Actualizaciones</h2>
+        <p class="help">Cuando haya una versión nueva, esta computadora puede instalarla sola.</p>
+        <button type="button" id="btn-upd" class="sec">Buscar actualizaciones</button>
+        <p id="upd-msg" class="help"></p>
+      </article>
+      <nav id="steps"></nav>
+      <main id="step" class="card"></main>
+      <footer>
+        <button type="button" id="prev" class="sec">Atrás</button>
+        <span class="footer-grow"></span>
+        <button type="button" id="next">Siguiente</button>
+      </footer>
+    </section>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>

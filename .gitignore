@@ -1,0 +1,7 @@
+.secrets/
+target/
+*.p12
+!crates/ecf-core/tests/fixtures/*.p12
+.DS_Store
+*.app
+release/
